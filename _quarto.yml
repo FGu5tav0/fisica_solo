@@ -12,6 +12,7 @@ project:
     - aula_7/
     - aula_8/
     - aula_9/
+    - aulas_praticas/
 
 website:
   title: "Física do solo"

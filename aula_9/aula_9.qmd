@@ -1,0 +1,1399 @@
+---
+title: "Física do solo:"
+subtitle: Fluxos de água no solo — infiltração, drenagem e evapotranspiração
+format: clean-revealjs
+institute: Instituto Federal do Paraná <br> Campus Palmas <br> Curso Superior em Engenharia Agronômica
+author:
+  - name: Gustavo Frosi
+title-slide-attributes:
+  data-background-image: fundo.png
+  data-background-size: 35%
+  data-background-opacity: "0.9"
+  data-background-position: right 3% top 52%
+logo: logo.png
+image: true
+date: "11-30-2026"
+date-format: long
+lang: pt-BR
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(ggplot2)
+library(countdown)
+
+theme_set(theme_minimal(base_size = 18))
+
+cronometro <- function(min = 5) {
+  countdown(
+    minutes = min,
+    seconds = 0,
+    right = 0,
+    top = 0,
+    padding = "5px",
+    margin = "0%"
+  )
+}
+
+cor_areia <- "#c9a227"
+cor_argila <- "#8b3a62"
+cor_agua <- "#1f6fb2"
+cor_verde <- "#2a9d8f"
+cor_dest <- "#e64173"
+```
+
+
+# Parte 1: processos específicos de fluxo de água
+
+## A água em movimento no perfil
+<hr>
+
+Na aula anterior vimos **como o solo retém água** ($\Psi_t$, CC, PMP, CAD). Agora o foco é **como a água entra, se redistribui e sai** do perfil.
+
+::: {.columns}
+
+::: {.column}
+
+[__Entradas__]{.fg style="--col: #e64173"}
+
+- **Precipitação ($P$)** e **irrigação ($I$)**;
+- **Ascensão capilar ($AC$)** a partir do lençol freático ou de camada mais úmida.
+
+:::
+
+::: {.column}
+
+[__Saídas__]{.fg style="--col: #e64173"}
+
+- **Escoamento superficial ($ES$)**;
+- **Drenagem profunda ($DP$)**;
+- **Evapotranspiração ($ET = E + T$)**.
+
+:::
+
+:::
+
+::: {.fragment}
+
+$$\Delta A = (P + I + AC) - (ES + DP + ET)$$
+
+:::
+
+## Processos específicos de fluxo
+<hr>
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.8
+
+ggplot() +
+  # Solo (perfil)
+  annotate(
+    "rect",
+    xmin = 0,
+    xmax = 10,
+    ymin = -4.2,
+    ymax = 0,
+    fill = "#efe6d8",
+    colour = NA
+  ) +
+  annotate(
+    "rect",
+    xmin = 0,
+    xmax = 10,
+    ymin = -4.2,
+    ymax = -3.3,
+    fill = "#cfe3f5",
+    alpha = 0.75,
+    colour = NA
+  ) +
+  # Superficie do solo
+  annotate(
+    "segment",
+    x = 0,
+    xend = 10,
+    y = 0,
+    yend = 0,
+    linewidth = 1.2,
+    colour = "#6b4f35"
+  ) +
+  # Topo do lencol freatico
+  annotate(
+    "segment",
+    x = 0,
+    xend = 10,
+    y = -3.3,
+    yend = -3.3,
+    linetype = "dashed",
+    linewidth = 0.9,
+    colour = cor_agua
+  ) +
+  annotate(
+    "text",
+    x = 9.8,
+    y = -3.75,
+    label = "Lençol freático",
+    hjust = 1,
+    size = 4.6,
+    colour = "#144a75",
+    fontface = "italic"
+  ) +
+  # 1. Infiltracao
+  annotate(
+    "segment",
+    x = 1.4,
+    xend = 1.4,
+    y = 1.3,
+    yend = -1.3,
+    linewidth = 1.5,
+    colour = cor_agua,
+    arrow = arrow(length = unit(0.32, "cm"), type = "closed")
+  ) +
+  annotate(
+    "label",
+    x = 1.4,
+    y = 1.65,
+    label = "1. Infiltração",
+    fill = "#e8f2fb",
+    colour = cor_agua,
+    fontface = "bold",
+    size = 4.8,
+    label.size = 0.4
+  ) +
+  # Escoamento superficial
+  annotate(
+    "segment",
+    x = 0.2,
+    xend = 1.0,
+    y = 0.22,
+    yend = 0.22,
+    linewidth = 1.1,
+    colour = cor_dest,
+    arrow = arrow(length = unit(0.22, "cm"), type = "closed")
+  ) +
+  annotate(
+    "text",
+    x = 0.15,
+    y = 0.72,
+    label = "Escoamento\nsuperficial",
+    hjust = 0,
+    size = 3.9,
+    colour = cor_dest
+  ) +
+  # 2. Redistribuicao e drenagem
+  annotate(
+    "segment",
+    x = 3.9,
+    xend = 3.9,
+    y = -0.7,
+    yend = -3.15,
+    linewidth = 1.5,
+    colour = "#144a75",
+    arrow = arrow(length = unit(0.32, "cm"), type = "closed")
+  ) +
+  annotate(
+    "segment",
+    x = 3.9,
+    xend = 4.7,
+    y = -1.5,
+    yend = -1.8,
+    linewidth = 1.1,
+    colour = "#144a75",
+    linetype = "dotted",
+    arrow = arrow(length = unit(0.22, "cm"), type = "closed")
+  ) +
+  annotate(
+    "label",
+    x = 3.9,
+    y = -0.35,
+    label = "2. Redistribuição\ne drenagem",
+    fill = "#e8f2fb",
+    colour = "#144a75",
+    fontface = "bold",
+    size = 4.4,
+    label.size = 0.4
+  ) +
+  # 3. Ascensao capilar
+  annotate(
+    "segment",
+    x = 6.3,
+    xend = 6.3,
+    y = -3.2,
+    yend = -1.1,
+    linewidth = 1.5,
+    colour = cor_areia,
+    arrow = arrow(length = unit(0.32, "cm"), type = "closed")
+  ) +
+  annotate(
+    "label",
+    x = 6.3,
+    y = -0.65,
+    label = "3. Ascensão\ncapilar",
+    fill = "#fcf6e3",
+    colour = "#8a6d14",
+    fontface = "bold",
+    size = 4.4,
+    label.size = 0.4
+  ) +
+  # 4. Evapotranspiracao (E + T)
+  # Evaporacao
+  annotate(
+    "segment",
+    x = 8.1,
+    xend = 8.1,
+    y = -0.2,
+    yend = 1.35,
+    linewidth = 1.4,
+    colour = cor_dest,
+    arrow = arrow(length = unit(0.28, "cm"), type = "closed")
+  ) +
+  annotate(
+    "text",
+    x = 8.1,
+    y = 1.75,
+    label = "Evaporação (E)",
+    size = 4.3,
+    colour = cor_dest,
+    fontface = "bold"
+  ) +
+  # Planta + Transpiracao
+  annotate(
+    "segment",
+    x = 9.25,
+    xend = 9.25,
+    y = -1.4,
+    yend = 0.65,
+    linewidth = 1.4,
+    colour = cor_verde
+  ) +
+  annotate(
+    "segment",
+    x = 9.25,
+    xend = 8.85,
+    y = -0.7,
+    yend = -1.2,
+    linewidth = 0.9,
+    colour = "#5e7a52"
+  ) +
+  annotate(
+    "segment",
+    x = 9.25,
+    xend = 9.65,
+    y = -0.8,
+    yend = -1.3,
+    linewidth = 0.9,
+    colour = "#5e7a52"
+  ) +
+  annotate(
+    "point",
+    x = 9.25,
+    y = 0.72,
+    size = 11,
+    colour = cor_verde,
+    alpha = 0.85
+  ) +
+  annotate(
+    "segment",
+    x = 9.25,
+    xend = 9.25,
+    y = 1.0,
+    yend = 1.95,
+    linewidth = 1.4,
+    colour = cor_verde,
+    arrow = arrow(length = unit(0.28, "cm"), type = "closed")
+  ) +
+  annotate(
+    "text",
+    x = 9.25,
+    y = 2.28,
+    label = "Transpiração (T)",
+    size = 4.3,
+    colour = cor_verde,
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 8.7,
+    y = -2.4,
+    label = "4. Evapotranspiração\n(E + T)",
+    size = 4.4,
+    colour = "#1f5f58",
+    fontface = "bold"
+  ) +
+  coord_cartesian(xlim = c(0, 10), ylim = c(-4.2, 2.55), clip = "off") +
+  theme_void()
+```
+
+## O que governa o fluxo de água no solo?
+<hr>
+
+Todos os processos seguem a **equação de Darcy–Buckingham**:
+
+$$q = -K(\theta) \cdot \frac{\Delta \Psi_t}{\Delta z}$$
+
+::: {.incremental}
+
+- **$q$**: densidade de fluxo (lâmina por tempo, ex.: mm h^-1^ ou cm dia^-1^);
+- **$\Delta \Psi_t / \Delta z$**: **gradiente de potencial total** (força motriz — o sinal negativo indica fluxo do maior para o menor $\Psi_t$);
+- **$K(\theta)$**: **condutividade hidráulica do solo não saturado** (facilidade com que o solo transmite água).
+
+:::
+
+## O que governa o fluxo de água no solo?
+<hr>
+
+| Regime de fluxo | Poros ativos | Potenciais dominantes | Condutividade |
+|:---|:---|:---|:---|
+| **Saturado** | Todos (macroporos dominam) | $\Psi_g + \Psi_p$ | Máxima e constante ($K_s$) |
+| **Não saturado** | Apenas os cheios de água | $\Psi_g + \Psi_m$ | $K(\theta) \ll K_s$, cai com a secagem |
+
+
+## $K(\theta)$: solo arenoso vs. solo argiloso
+<hr>
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+
+psi <- 10^seq(-1, 3.2, length.out = 250) # |psi_m| em cm H2O
+
+# Curvas ilustrativas de K(psi) baseadas em Gardner / Mualem-van Genuchten
+k_areia <- 80 / (1 + (psi / 18)^3.1)
+k_argila <- 4 / (1 + (psi / 65)^1.45)
+
+df_k <- data.frame(
+  psi = rep(psi, 2),
+  K = c(k_areia, k_argila),
+  solo = factor(
+    rep(c("Arenoso", "Argiloso"), each = length(psi)),
+    levels = c("Arenoso", "Argiloso")
+  )
+)
+
+ggplot(df_k, aes(psi, K, colour = solo)) +
+  geom_line(linewidth = 1.4) +
+  scale_x_log10(
+    breaks = c(0.1, 1, 10, 100, 1000),
+    labels = c("0,1\n(Saturado)", "1", "10", "100", "1.000\n(Seco)")
+  ) +
+  scale_y_log10(
+    limits = c(1e-4, 600),
+    breaks = c(1e-4, 1e-2, 1, 100),
+    labels = c("0,0001", "0,01", "1", "100")
+  ) +
+  scale_colour_manual(
+    values = c("Arenoso" = cor_areia, "Argiloso" = cor_argila)
+  ) +
+  annotate(
+    "text",
+    x = 0.12,
+    y = 300,
+    label = "Na saturação: Ks (arenoso) >> Ks (argiloso)",
+    size = 4.5,
+    hjust = 0,
+    colour = "#444444",
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 15,
+    y = 0.0025,
+    label = "Em solo seco:\nK do arenoso cai muito rápido",
+    size = 4.5,
+    hjust = 0,
+    colour = "#444444"
+  ) +
+  labs(
+    x = expression("Tensão matricial |" * Psi[m] * "| (cm " * H[2] * "O)"),
+    y = expression("Condutividade hidráulica K (mm " * h^-1 * ")"),
+    colour = "Solo"
+  ) +
+  theme(legend.position = "top")
+```
+
+# Parte 2: infiltração de água no solo
+
+## Conceitos fundamentais de infiltração
+<hr>
+
+**Infiltração** é a entrada de água no perfil através da **superfície do solo** (chuva ou irrigação).
+
+::: {.incremental}
+
+- **Infiltração acumulada ($I$)**: lâmina total que entrou no solo até o tempo $t$ (mm ou cm);
+- **Taxa ou velocidade de infiltração ($i$ ou $VI$)**: volume infiltrado por área e por tempo, $i = \Delta I / \Delta t$ (mm h^-1^);
+- **Velocidade de infiltração básica ($VIB$)**: taxa praticamente **constante** atingida quando o solo umedece em profundidade (tende à $K_s$ da camada limitante).
+
+:::
+
+::: {.fragment}
+
+Se a intensidade da chuva ou irrigação ($I_a$) supera a capacidade de infiltração ($i$), o excesso gera **empoçamento** e **escoamento superficial**.
+
+:::
+
+## Por que a taxa de infiltração cai no tempo?
+<hr>
+
+::: {.incremental}
+
+1. **Início ($t$ pequeno)**: superfície saturada sobre solo seco $\rightarrow$ $\Psi_m$ muito negativo logo abaixo $\rightarrow$ **gradiente matricial muito alto** somado a $\Psi_g$ $\rightarrow$ taxa inicial ($i_0$) máxima;
+2. **Avanço da frente de molhamento**: a zona úmida se aprofunda ($\Delta z$ cresce) e o gradiente matricial diminui;
+3. **Estabilização**: o gradiente matricial torna-se pequeno frente à gravidade ($\Delta \Psi_t / \Delta z \approx 1$) e a taxa converge para a **VIB**;
+4. **Agravantes em campo**: **selamento superficial** pelo impacto das gotas, expansão de argilas e aprisionamento de ar nos poros.
+
+:::
+
+## Curva de infiltração: taxa ($i$) — arenoso vs. argiloso
+<hr>
+
+```{r}
+#| fig-width: 9.5
+#| fig-height: 4.6
+
+t_min <- seq(0, 120, by = 1)
+t_h <- t_min / 60
+
+# Modelo de Horton: i(t) = VIB + (i0 - VIB) * exp(-beta * t_h)
+i_areia <- 38 + (130 - 38) * exp(-3.2 * t_h)
+i_argila <- 7 + (48 - 7) * exp(-2.4 * t_h)
+
+df_inf <- data.frame(
+  t = rep(t_min, 2),
+  i = c(i_areia, i_argila),
+  solo = factor(
+    rep(c("Arenoso", "Argiloso"), each = length(t_min)),
+    levels = c("Arenoso", "Argiloso")
+  )
+)
+
+ggplot(df_inf, aes(t, i, colour = solo)) +
+  geom_hline(
+    yintercept = 38,
+    linetype = "dashed",
+    colour = cor_areia,
+    linewidth = 0.8
+  ) +
+  geom_hline(
+    yintercept = 7,
+    linetype = "dashed",
+    colour = cor_argila,
+    linewidth = 0.8
+  ) +
+  geom_line(linewidth = 1.5) +
+  scale_colour_manual(
+    values = c("Arenoso" = cor_areia, "Argiloso" = cor_argila)
+  ) +
+  annotate(
+    "text",
+    x = 118,
+    y = 46,
+    label = "VIB arenoso ≈ 38 mm/h",
+    hjust = 1,
+    size = 4.6,
+    colour = "#8a6d14",
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 118,
+    y = 15,
+    label = "VIB argiloso ≈ 7 mm/h",
+    hjust = 1,
+    size = 4.6,
+    colour = cor_argila,
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 10,
+    y = 122,
+    label = "Início: domínio de\nΨm + Ψg",
+    hjust = 0,
+    size = 4.4,
+    colour = "#444444"
+  ) +
+  annotate(
+    "text",
+    x = 86,
+    y = 84,
+    label = "Estabilização:\ndomínio de Ψg (≈ Ks)",
+    hjust = 0.5,
+    size = 4.4,
+    colour = "#444444"
+  ) +
+  labs(
+    x = "Tempo (min)",
+    y = expression("Taxa de infiltração, i (mm " * h^-1 * ")"),
+    colour = "Solo"
+  ) +
+  ylim(0, 140) +
+  theme(legend.position = "top")
+```
+
+## Infiltração acumulada ($I$): arenoso vs. argiloso
+<hr>
+
+```{r}
+#| fig-width: 9.5
+#| fig-height: 4.5
+
+# Integral analitica de Horton: I(t) = VIB*t + ((i0 - VIB)/beta)*(1 - exp(-beta*t))
+I_areia <- 38 * t_h + ((130 - 38) / 3.2) * (1 - exp(-3.2 * t_h))
+I_argila <- 7 * t_h + ((48 - 7) / 2.4) * (1 - exp(-2.4 * t_h))
+
+df_acum <- data.frame(
+  t = rep(t_min, 2),
+  I = c(I_areia, I_argila),
+  solo = factor(
+    rep(c("Arenoso", "Argiloso"), each = length(t_min)),
+    levels = c("Arenoso", "Argiloso")
+  )
+)
+
+ggplot(df_acum, aes(t, I, colour = solo)) +
+  geom_line(linewidth = 1.5) +
+  scale_colour_manual(
+    values = c("Arenoso" = cor_areia, "Argiloso" = cor_argila)
+  ) +
+  annotate(
+    "text",
+    x = 118,
+    y = max(I_areia) + 7,
+    label = paste0("Arenoso: ", round(max(I_areia), 0), " mm em 2 h"),
+    hjust = 1,
+    size = 4.6,
+    colour = "#8a6d14",
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 118,
+    y = max(I_argila) + 7,
+    label = paste0("Argiloso: ", round(max(I_argila), 0), " mm em 2 h"),
+    hjust = 1,
+    size = 4.6,
+    colour = cor_argila,
+    fontface = "bold"
+  ) +
+  labs(
+    x = "Tempo (min)",
+    y = "Lâmina infiltrada acumulada, I (mm)",
+    colour = "Solo"
+  ) +
+  ylim(0, 120) +
+  theme(legend.position = "top")
+```
+
+## Comparando os dois solos na prática
+<hr>
+
+| Característica | Solo arenoso | Solo argiloso |
+|:---|:---|:---|
+| Porosidade dominante | **Macroporos** (poros grandes) | **Microporos** (poros pequenos) |
+| Taxa inicial e VIB | **Altas** (ex.: VIB > 25 mm h^-1^) | **Baixas** (ex.: VIB < 10 mm h^-1^) |
+| Risco de enxurrada | Menor | **Maior** em chuvas intensas |
+| Manejo de irrigação | Permite maiores intensidades; atenção à drenagem | Exige **menor intensidade de aplicação** ($I_a \le VIB$) |
+
+::: {.fragment}
+
+**Atenção agronômica:** a **estrutura** pode mudar esse padrão! Um Latossolo argiloso bem agregado sob **plantio direto** (bioporos + palhada) pode ter VIB muito alta; já um solo **compactado** ou com **crosta superficial** tem VIB baixa em qualquer textura.
+
+:::
+
+## Outros fatores que alteram a infiltração
+<hr>
+
+::: {.columns}
+
+::: {.column}
+
+[__Condição do solo__]{.fg style="--col: #e64173"}
+
+- **Umidade inicial**: solo mais úmido começa com taxa menor, mas tende à **mesma VIB**;
+- **Camada compactada**: reduz a continuidade dos macroporos e limita a VIB;
+- **Selamento superficial**: gotas de chuva desagregam a superfície descoberta e entopem os poros.
+
+:::
+
+::: {.column}
+
+[__Manejo e cobertura__]{.fg style="--col: #e64173"}
+
+- **Palhada / cobertura vegetal**: dissipa a energia da chuva e mantém a superfície porosa;
+- **Raízes e fauna do solo**: criam **bioporos** verticais contínuos;
+- **Tráfego em solo úmido**: reduz drasticamente a infiltração nas linhas de rodado.
+
+:::
+
+:::
+
+# Parte 3: determinação via anéis concêntricos
+
+## Infiltrômetro de anéis concêntricos (duplo anel)
+<hr>
+
+Método padrão de campo para medir a curva de infiltração e determinar a **VIB**.
+
+::: {.incremental}
+
+- **Por que dois anéis?** Com apenas um anel, a água se espalha **lateralmente** no solo seco, **superestimando** a infiltração vertical;
+- O **anel externo** cria uma **zona tampão** (barreira hidráulica) que umedece a borda;
+- Assim, o fluxo de água que sai do **anel interno** torna-se essencialmente **vertical (unidimensional)** — é nele que fazemos as leituras;
+- **Dimensões típicas**: anel interno Ø 20–30 cm; anel externo Ø 40–60 cm; altura ~30 cm; cravação de **10 a 15 cm** no solo.
+
+:::
+
+## Esquema dos anéis concêntricos
+<hr>
+
+::: {.columns}
+
+::: {.column width="44%"}
+
+```{r}
+#| fig-width: 4.8
+#| fig-height: 4.8
+
+ang <- seq(0, 2 * pi, length.out = 200)
+c_ext <- data.frame(x = 25 * cos(ang), y = 25 * sin(ang))
+c_int <- data.frame(x = 12.5 * cos(ang), y = 12.5 * sin(ang))
+
+ggplot() +
+  geom_polygon(
+    data = c_ext,
+    aes(x, y),
+    fill = "#d6eaf8",
+    colour = "#333333",
+    linewidth = 1.2
+  ) +
+  geom_polygon(
+    data = c_int,
+    aes(x, y),
+    fill = "#85c1e9",
+    colour = "#111111",
+    linewidth = 1.4
+  ) +
+  annotate(
+    "text",
+    x = 0,
+    y = 2.5,
+    label = "Anel interno\n(leitura)",
+    size = 4.8,
+    fontface = "bold",
+    colour = "#0e3a5c"
+  ) +
+  annotate(
+    "text",
+    x = 0,
+    y = -6.5,
+    label = "Ø ≈ 25 cm",
+    size = 4.3,
+    colour = "#0e3a5c"
+  ) +
+  annotate(
+    "text",
+    x = 0,
+    y = 18.5,
+    label = "Anel externo\n(zona tampão)",
+    size = 4.4,
+    fontface = "bold",
+    colour = "#2e5a78"
+  ) +
+  annotate(
+    "text",
+    x = 0,
+    y = -19.5,
+    label = "Ø ≈ 50 cm",
+    size = 4.3,
+    colour = "#2e5a78"
+  ) +
+  coord_fixed(xlim = c(-29, 29), ylim = c(-29, 29)) +
+  labs(title = "Vista superior") +
+  theme_void(base_size = 16) +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold"))
+```
+
+:::
+
+::: {.column width="56%"}
+
+```{r}
+#| fig-width: 6.2
+#| fig-height: 4.8
+
+ggplot() +
+  # Solo
+  annotate(
+    "rect",
+    xmin = -38,
+    xmax = 38,
+    ymin = -32,
+    ymax = 0,
+    fill = "#efe6d8",
+    colour = NA
+  ) +
+  # Agua nos aneis
+  annotate(
+    "rect",
+    xmin = -25,
+    xmax = 25,
+    ymin = 0,
+    ymax = 6,
+    fill = "#aed6f1",
+    alpha = 0.8
+  ) +
+  annotate(
+    "rect",
+    xmin = -12.5,
+    xmax = 12.5,
+    ymin = 0,
+    ymax = 6,
+    fill = "#5dade2",
+    alpha = 0.85
+  ) +
+  # Superficie
+  annotate(
+    "segment",
+    x = -38,
+    xend = 38,
+    y = 0,
+    yend = 0,
+    linewidth = 1.1,
+    colour = "#6b4f35"
+  ) +
+  # Paredes metalicas dos aneis (cravados 12 cm, altura 15 cm acima)
+  annotate(
+    "segment",
+    x = -25,
+    xend = -25,
+    y = -12,
+    yend = 15,
+    linewidth = 2.0,
+    colour = "#333333"
+  ) +
+  annotate(
+    "segment",
+    x = 25,
+    xend = 25,
+    y = -12,
+    yend = 15,
+    linewidth = 2.0,
+    colour = "#333333"
+  ) +
+  annotate(
+    "segment",
+    x = -12.5,
+    xend = -12.5,
+    y = -12,
+    yend = 15,
+    linewidth = 2.2,
+    colour = "#111111"
+  ) +
+  annotate(
+    "segment",
+    x = 12.5,
+    xend = 12.5,
+    y = -12,
+    yend = 15,
+    linewidth = 2.2,
+    colour = "#111111"
+  ) +
+  # Regua no centro
+  annotate(
+    "segment",
+    x = 0,
+    xend = 0,
+    y = 0,
+    yend = 14,
+    linewidth = 1.1,
+    colour = cor_dest
+  ) +
+  annotate(
+    "text",
+    x = 0,
+    y = 17.2,
+    label = "Régua / nível",
+    hjust = 0.5,
+    size = 4.2,
+    colour = cor_dest,
+    fontface = "bold"
+  ) +
+  # Fluxo vertical (anel interno)
+  annotate(
+    "segment",
+    x = -6,
+    xend = -6,
+    y = -1,
+    yend = -26,
+    linewidth = 1.3,
+    colour = "#0e4d92",
+    arrow = arrow(length = unit(0.26, "cm"), type = "closed")
+  ) +
+  annotate(
+    "segment",
+    x = 0,
+    xend = 0,
+    y = -1,
+    yend = -26,
+    linewidth = 1.3,
+    colour = "#0e4d92",
+    arrow = arrow(length = unit(0.26, "cm"), type = "closed")
+  ) +
+  annotate(
+    "segment",
+    x = 6,
+    xend = 6,
+    y = -1,
+    yend = -26,
+    linewidth = 1.3,
+    colour = "#0e4d92",
+    arrow = arrow(length = unit(0.26, "cm"), type = "closed")
+  ) +
+  # Fluxo no anel externo: desce dentro da parede e diverge abaixo da borda
+  annotate(
+    "segment",
+    x = -19,
+    xend = -19,
+    y = -1,
+    yend = -12,
+    linewidth = 1.1,
+    colour = "#5499c7",
+    linetype = "dashed"
+  ) +
+  annotate(
+    "segment",
+    x = 19,
+    xend = 19,
+    y = -1,
+    yend = -12,
+    linewidth = 1.1,
+    colour = "#5499c7",
+    linetype = "dashed"
+  ) +
+  annotate(
+    "curve",
+    x = -19,
+    xend = -32,
+    y = -12,
+    yend = -24,
+    curvature = 0.25,
+    linewidth = 1.1,
+    colour = "#5499c7",
+    linetype = "dashed",
+    arrow = arrow(length = unit(0.24, "cm"), type = "closed")
+  ) +
+  annotate(
+    "curve",
+    x = 19,
+    xend = 32,
+    y = -12,
+    yend = -24,
+    curvature = -0.25,
+    linewidth = 1.1,
+    colour = "#5499c7",
+    linetype = "dashed",
+    arrow = arrow(length = unit(0.24, "cm"), type = "closed")
+  ) +
+  # Cotas e textos
+  annotate(
+    "text",
+    x = 0,
+    y = -29.5,
+    label = "Fluxo vertical (1D)",
+    size = 4.5,
+    fontface = "bold",
+    colour = "#0e4d92"
+  ) +
+  annotate(
+    "text",
+    x = -31,
+    y = -28.5,
+    label = "Fluxo\nlateral",
+    size = 3.9,
+    colour = "#2e6b99"
+  ) +
+  annotate(
+    "text",
+    x = 31,
+    y = -28.5,
+    label = "Fluxo\nlateral",
+    size = 3.9,
+    colour = "#2e6b99"
+  ) +
+  annotate(
+    "text",
+    x = -27,
+    y = -6,
+    label = "Cravação\n10–15 cm",
+    hjust = 1,
+    size = 3.7,
+    colour = "#5a4634"
+  ) +
+  annotate(
+    "text",
+    x = 27,
+    y = 3,
+    label = "Lâmina\n≈ 5 cm",
+    hjust = 0,
+    size = 3.8,
+    colour = "#1f6fb2"
+  ) +
+  coord_cartesian(xlim = c(-38, 38), ylim = c(-32, 19.5)) +
+  labs(title = "Corte lateral no perfil") +
+  theme_void(base_size = 16) +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold"))
+```
+
+:::
+
+:::
+
+## Procedimento passo a passo em campo
+<hr>
+
+::: {.incremental}
+
+1. **Escolha do ponto**: local representativo, plano, removendo apenas folhas soltas sem revolver a superfície;
+2. **Cravação**: cravar o anel interno e o externo concentricamente (~10–15 cm) com prancha de madeira e marreta, evitando fissuras na borda;
+3. **Proteção da superfície**: cobrir o interior com plástico fino antes de despejar a água (evita desagregação);
+4. **Início**: encher ambos os anéis até uma lâmina fixa (~5 cm), **retirar o plástico** e acionar o cronômetro;
+5. **Leituras**: registrar o rebaixamento ($\Delta h$, com régua/flutuador) ou o volume reposto ($V$) no **anel interno**, mantendo o nível do anel externo sempre equivalente;
+6. **Intervalos**: curtos no início (1, 2, 5, 10 min) e maiores depois (15, 20, 30 min), até **3 leituras consecutivas semelhantes** (**VIB**).
+
+:::
+
+
+## Cálculo da infiltração: equações e variáveis
+<hr>
+
+::: {style="font-size: 20px"}
+A infiltração pode ser avaliada por meio de três parâmetros:
+
+**1. Lâmina infiltrada ($\Delta h$):** quantidade de água que infiltrou durante determinado intervalo de tempo.
+
+$$
+\Delta h = \frac{V}{A_{int}}
+$$
+
+- $V$: volume de água infiltrado no intervalo (cm³);
+- $A_{int}$: área interna do infiltrômetro (cm²);
+- $\Delta h$: lâmina infiltrada (cm ou mm).
+
+**2. Velocidade de infiltração ($i$):** quantidade de água que infiltra por unidade de tempo.
+
+$$
+i = \frac{\Delta h}{\Delta t}
+$$
+
+- $\Delta h$: lâmina infiltrada no intervalo (mm);
+- $\Delta t$: duração do intervalo (h);
+- $i$: velocidade de infiltração (mm h$^{-1}$).
+
+:::
+
+## Cálculo da infiltração: equações e variáveis
+<hr>
+
+
+**3. Infiltração acumulada ($I$):** quantidade total de água que infiltrou desde o início do ensaio.
+
+$$
+I = \sum \Delta h
+$$
+
+- $\Delta h$: lâmina infiltrada em cada intervalo (mm);
+- $I$: infiltração acumulada (mm).
+
+::: {.fragment style="font-size:22px"}
+
+**Atenção:** para calcular a velocidade de infiltração em mm h$^{-1}$, o intervalo de tempo deve estar em horas. A VIB corresponde à velocidade de infiltração quando esta se estabiliza.
+
+:::
+
+
+## Cálculo da infiltração e da VIB: passo a passo
+<hr>
+
+::: {style="font-size: 22px"}
+**1. Lâmina infiltrada ($\Delta h$):**
+
+$$
+\Delta h = \frac{V}{A_{int}} = \frac{400}{200} = 2\ cm = 20\ mm
+$$
+
+**2. Velocidade de infiltração ($i$):**
+
+$$
+i = \frac{\Delta h}{\Delta t}
+= \frac{20}{30/60}
+= 40\ mm\ h^{-1}
+$$
+::: 
+
+## Cálculo da infiltração e da VIB: passo a passo
+<hr>
+**3. Infiltração acumulada ($I$):**
+
+$$
+I = \sum \Delta h 
+$$
+
+
+## Cálculo da infiltração e da VIB: exemplo
+<hr>
+
+$$\Delta h = \frac{V}{A_{int}} \qquad i = \frac{\Delta h}{\Delta t} \qquad I = \sum \Delta h$$
+
+| Intervalo (min) | $\Delta t$ (min) | $\Delta h$ (mm) | $I$ acumulada (mm) | Taxa $i$ (mm h^-1^) |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 – 5 | 5 | 8,0 | 8,0 | **96** |
+| 5 – 15 | 10 | 8,5 | 16,5 | **51** |
+| 15 – 30 | 15 | 7,5 | 24,0 | **30** |
+| 30 – 60 | 30 | 10,0 | 34,0 | **20** |
+| 60 – 90 | 30 | 9,0 | 43,0 | **18** |
+| 90 – 120 | 30 | 9,0 | 52,0 | **18** |
+
+::: {.fragment style="font-size:22px"}
+
+Estabilização em **VIB = 18 mm h^-1^**. Cuidados de campo: evitar vazamento sob a borda, fendas de contração e fazer **repetições** (a infiltração tem alta variabilidade espacial).
+
+:::
+
+# Parte 4: drenagem da água no solo
+
+## Redistribuição e drenagem interna
+<hr>
+
+Quando a chuva ou irrigação cessa, a água infiltrada **continua se movendo** no perfil.
+
+::: {.incremental}
+
+- **Redistribuição**: a camada superior úmida cede água às camadas inferiores mais secas (impulsionada por $\Psi_g$ e $\Psi_m$);
+- **Drenagem interna / profunda**: o excesso de água nos **macroporos** (acima da CC) desce predominantemente sob ação da **gravidade ($\Psi_g$)**, podendo deixar a zona radicular e recarregar o lençol freático;
+- À medida que a camada superior perde água, $K(\theta)$ cai drasticamente e a taxa de drenagem desacelera;
+- Quando a drenagem torna-se desprezível, o solo atinge a **Capacidade de Campo (CC)**.
+
+:::
+
+## Perfil de umidade durante a drenagem
+<hr>
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+
+z <- seq(0, 100, by = 0.5)
+theta_init <- 0.16
+
+# Perfis ilustrativos conservando aproximadamente a mesma lamina infiltrada
+perfil <- function(z, t_sup, z_frente, larg) {
+  theta_init + (t_sup - theta_init) / (1 + exp((z - z_frente) / larg))
+}
+
+df_dren <- rbind(
+  data.frame(
+    z = z,
+    theta = perfil(z, 0.44, 22, 3.0),
+    tempo = "t = 0 h (fim da infiltração)"
+  ),
+  data.frame(z = z, theta = perfil(z, 0.37, 34, 4.5), tempo = "t = 6 h"),
+  data.frame(z = z, theta = perfil(z, 0.32, 49, 6.0), tempo = "t = 24 h"),
+  data.frame(z = z, theta = perfil(z, 0.29, 63, 7.5), tempo = "t = 72 h (≈ CC)")
+)
+df_dren$tempo <- factor(df_dren$tempo, levels = unique(df_dren$tempo))
+
+ggplot(df_dren, aes(theta, z, colour = tempo)) +
+  geom_vline(
+    xintercept = 0.29,
+    linetype = "dashed",
+    colour = "#666666",
+    linewidth = 0.7
+  ) +
+  geom_path(linewidth = 1.35) +
+  scale_y_reverse() +
+  scale_colour_manual(values = c("#0b3d91", "#1f6fb2", "#2a9d8f", "#c9a227")) +
+  annotate(
+    "text",
+    x = 0.296,
+    y = 96,
+    label = "θ ≈ CC",
+    hjust = 0,
+    size = 4.4,
+    colour = "#555555"
+  ) +
+  annotate(
+    "text",
+    x = 0.425,
+    y = 34,
+    label = "Camada superior\ndrena e seca",
+    hjust = 0.5,
+    size = 4.2,
+    colour = "#0b3d91"
+  ) +
+  annotate(
+    "text",
+    x = 0.305,
+    y = 76,
+    label = "Frente de molhamento\navança em profundidade",
+    hjust = 0,
+    size = 4.2,
+    colour = "#8a6d14"
+  ) +
+  labs(
+    x = expression("Umidade volumétrica, " * theta ~ (cm^3 ~ cm^-3)),
+    y = "Profundidade, z (cm)",
+    colour = NULL
+  ) +
+  xlim(0.14, 0.48) +
+  theme(legend.position = "right")
+```
+
+## Textura e camadas contrastantes na drenagem
+<hr>
+
+::: {.columns}
+
+::: {.column}
+
+[__Textura do perfil__]{.fg style="--col: #e64173"}
+
+- **Solo arenoso**: drena **rapidamente** (horas a ~1 dia); maior risco de **lixiviação** de nutrientes ($NO_3^-$);
+- **Solo argiloso**: drena **lentamente** (2 a 4+ dias); se a drenagem for impedida, ocorre falta de $O_2$ para as raízes.
+
+:::
+
+::: {.column}
+
+[__Descontinuidades no perfil__]{.fg style="--col: #e64173"}
+
+- **Camada compactada**: poucos macroporos $\rightarrow$ $K_s$ baixíssima $\rightarrow$ água acumula acima da camada e tende a escoar lateralmente;
+- **Argila sobre areia**: a água fica retida na argila e só passa à areia quando a interface quase **satura** (barreira capilar).
+
+:::
+
+:::
+
+## Drenagem agrícola: por que drenar o excesso?
+<hr>
+
+Quando a drenagem natural não dá conta (várzeas, lençol freático raso, subsolo adensado):
+
+::: {.incremental}
+
+- **Aeração radicular**: excesso de água expulsa o ar dos macroporos $\rightarrow$ **hipóxia/anóxia**, menor absorção de água e nutrientes e maior incidência de doenças de raiz;
+- **Mecanização**: solo encharcado atrasa o plantio e a colheita; trafegar acima da friabilidade causa **compactação severa**;
+- **Controle de sais**: em áreas irrigadas sujeitas à salinização, a drenagem permite lixiviar o excesso de sais da zona radicular;
+- **Práticas**: drenagem **superficial** (sistematização, drenos abertos, camalhões) e **subsuperficial** (drenos enterrados para rebaixar o lençol freático).
+
+:::
+
+# Parte 5: evapotranspiração
+
+## Evaporação, transpiração e evapotranspiração
+<hr>
+
+**Evapotranspiração ($ET$)** é a perda simultânea de água do sistema solo–planta para a atmosfera por dois processos:
+
+::: {.columns .fragment}
+
+::: {.column}
+
+[__Evaporação ($E$)__]{.fg style="--col: #e64173"}
+
+- Mudança de líquido para vapor diretamente da **superfície do solo** (e da água interceptada na folhagem);
+- Perda **não produtiva** de água para a lavoura.
+
+:::
+
+::: {.column .fragment}
+
+[__Transpiração ($T$)__]{.fg style="--col: #2a9d8f"}
+
+- Água absorvida pelas raízes, conduzida pelo xilema e liberada pelos **estômatos**;
+- Processo **produtivo**, acoplado à entrada de $CO_2$ (fotossíntese) e ao resfriamento foliar.
+
+:::
+
+:::
+
+::: {.fragment}
+
+$$ET = E + T \qquad (\text{expressa em mm dia}^{-1}; \quad 1\text{ mm} = 1\text{ L m}^{-2} = 10\text{ m}^3\text{ ha}^{-1})$$
+
+:::
+
+## Evaporação do solo nu: dois estágios
+<hr>
+
+::: {.incremental}
+
+1. **Estágio 1 (controlado pela atmosfera)**: enquanto a superfície do solo está úmida, a água sobe facilmente por capilaridade e a taxa de evaporação é **alta e constante**, limitada apenas pela energia disponível (radiação, temperatura, vento, DPV);
+2. **Estágio 2 (controlado pelo solo)**: ao secar a camada superficial, $K(\theta)$ despenca e o solo **não consegue repor** água na mesma velocidade $\rightarrow$ a taxa de evaporação **cai drasticamente**.
+
+:::
+
+::: {.fragment}
+
+**Papel da palhada (plantio direto):** reduz a radiação solar e o vento diretamente sobre o solo, diminuindo a evaporação ($E$) e preservando água no perfil para a **transpiração ($T$)** da cultura.
+
+:::
+
+## Partição de $E$ e $T$ ao longo do ciclo da cultura
+<hr>
+
+```{r}
+#| fig-width: 9.2
+#| fig-height: 4.5
+
+dias <- seq(0, 120, by = 2)
+# Cobertura do dossel / IAF relativo ao longo do ciclo
+cobertura <- 1 /
+  (1 + exp(-(dias - 32) / 8)) *
+  (1 - 0.65 / (1 + exp(-(dias - 102) / 7)))
+cobertura <- pmin(pmax(cobertura, 0.03), 0.92)
+
+ET_tot <- 2.2 + 3.6 * cobertura
+T_val <- ET_tot * (0.90 * cobertura)
+E_val <- ET_tot - T_val
+
+df_et <- data.frame(
+  dia = rep(dias, 2),
+  lamina = c(E_val, T_val),
+  comp = factor(
+    rep(c("Evaporação (E)", "Transpiração (T)"), each = length(dias)),
+    levels = c("Evaporação (E)", "Transpiração (T)")
+  )
+)
+
+ggplot(df_et, aes(dia, lamina, fill = comp)) +
+  geom_area(alpha = 0.85, colour = "white", linewidth = 0.4) +
+  scale_fill_manual(
+    values = c("Evaporação (E)" = cor_dest, "Transpiração (T)" = cor_verde)
+  ) +
+  annotate(
+    "text",
+    x = 12,
+    y = 1.1,
+    label = "Solo exposto:\nE domina",
+    size = 4.3,
+    colour = "white",
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 68,
+    y = 2.2,
+    label = "Dossel fechado:\nT domina (> 80%)",
+    size = 4.5,
+    colour = "white",
+    fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 110,
+    y = 4.9,
+    label = "Senescência:\nET cai",
+    size = 4.3,
+    colour = "#333333",
+    fontface = "bold"
+  ) +
+  labs(
+    x = "Dias após a emergência (DAE)",
+    y = expression("Taxa diária (mm " * dia^-1 * ")"),
+    fill = NULL
+  ) +
+  theme(legend.position = "top")
+```
+
+## Fatores que controlam a ET: $ET_0$, $K_c$ e $ET_c$
+<hr>
+
+::: {.columns}
+
+::: {.column width="48%"}
+
+[__Fatores determinantes__]{.fg style="--col: #e64173"}
+
+- **Clima**: radiação solar, temperatura, umidade relativa e vento;
+- **Planta**: espécie, fase do ciclo, área foliar e profundidade de raízes;
+- **Solo e manejo**: umidade disponível ($\theta$) e cobertura da superfície.
+
+:::
+
+::: {.column width="52%"}
+
+[__Conceitos práticos (FAO-56)__]{.fg style="--col: #e64173"}
+
+- **$ET_0$ (referência)**: demanda atmosférica sobre cultura padrão (grama, bem suprida de água — ex.: Penman–Monteith);
+- **$ET_c$ (da cultura)**: demanda sem restrição hídrica:
+  $$ET_c = ET_0 \cdot K_c$$
+- **$ET_r$ (real)**: quando falta água no solo ($\theta < \theta_{crítico}$), os estômatos fecham e $ET_r < ET_c$.
+
+:::
+
+:::
+
+## Fechando o ciclo: fluxos e balanço hídrico
+<hr>
+
+$$\Delta A = P + I - ES - DP - ET$$
+
+::: {.incremental}
+
+- **Boa infiltração (alta VIB)** garante que a chuva/irrigação entre no solo, reduzindo o **escoamento superficial ($ES$)**;
+- **Drenagem ($DP$)** elimina o excesso de água acima da CC, mantendo aeração sem encharcamento;
+- A água retida na **CAD** é consumida diariamente pela **evapotranspiração ($ET$)**;
+- **Autonomia hídrica (turno de rega)**: se $AFD = 25\text{ mm}$ e $ET_c = 5\text{ mm dia}^{-1}$, o solo sustenta a cultura por **5 dias** sem estresse.
+
+:::
+
+# Parte 6: exercícios e fechamento
+
+## Exercício 1
+<hr>
+
+```{r}
+cronometro(5)
+```
+
+Um ensaio de infiltração resultou em $VIB = 36\text{ mm h}^{-1}$ em um solo **arenoso** e $VIB = 10\text{ mm h}^{-1}$ em um solo **argiloso**. Um sistema de aspersão aplica água com intensidade de $18\text{ mm h}^{-1}$. Em qual dos solos ocorrerá escoamento superficial após a estabilização da infiltração? Qual será a taxa de escoamento?
+
+::: {.fragment}
+
+Resposta:
+
+- **Solo arenoso**: $18 \le 36\text{ mm h}^{-1}$ $\rightarrow$ toda a água infiltra (**sem escoamento**).
+- **Solo argiloso**: $18 > 10\text{ mm h}^{-1}$ $\rightarrow$ **há escoamento superficial** de $18 - 10 = \mathbf{8~mm~h^{-1}}$.
+
+:::
+
+## Exercício 2
+<hr>
+
+```{r}
+cronometro(6)
+```
+
+Em um teste com **anéis concêntricos**, o anel interno tem diâmetro de 30 cm ($A \approx 707\text{ cm}^2$). No intervalo de 60 a 90 min, foram repostos **1,06 L** ($1060\text{ cm}^3$) de água no anel interno para manter a lâmina constante. Calcule a lâmina infiltrada ($\Delta h$, em mm) e a taxa de infiltração ($i$, em mm h^-1^) nesse intervalo.
+
+::: {.fragment}
+
+Resposta:
+
+$$\Delta h = \frac{V}{A} = \frac{1060\text{ cm}^3}{707\text{ cm}^2} = 1,50\text{ cm} = \mathbf{15~mm}$$
+
+:::
+
+::: {.fragment}
+
+$$i = \frac{\Delta h}{\Delta t} = \frac{15\text{ mm}}{0,5\text{ h}} = \mathbf{30~mm~h^{-1}}$$
+
+:::
+
+# Fim!
+<hr>

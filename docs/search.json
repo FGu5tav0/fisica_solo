@@ -168,6 +168,13 @@
     "text": "O que é a curva de retenção?\n\n\nRelação entre umidade (\\(\\theta\\)) e potencial matricial (\\(\\Psi_m\\));\nÉ a “identidade hídrica” do solo: cada solo tem a sua;\nPoros grandes esvaziam primeiro (baixa tensão); poros pequenos retêm água até tensões altas;\nPermite estimar CC, PMP, CAD e a distribuição do tamanho de poros."
   },
   {
+    "objectID": "aula_8/aula_8.html#o-que-é-a-curva-de-retenção-1",
+    "href": "aula_8/aula_8.html#o-que-é-a-curva-de-retenção-1",
+    "title": "Física do solo:",
+    "section": "O que é a curva de retenção?",
+    "text": "O que é a curva de retenção?"
+  },
+  {
     "objectID": "aula_8/aula_8.html#curvas-de-retenção-efeito-da-textura",
     "href": "aula_8/aula_8.html#curvas-de-retenção-efeito-da-textura",
     "title": "Física do solo:",
@@ -226,6 +233,13 @@
   {
     "objectID": "aula_8/aula_8.html#capacidade-de-água-disponível-cad",
     "href": "aula_8/aula_8.html#capacidade-de-água-disponível-cad",
+    "title": "Física do solo:",
+    "section": "Capacidade de água disponível (CAD)",
+    "text": "Capacidade de água disponível (CAD)"
+  },
+  {
+    "objectID": "aula_8/aula_8.html#capacidade-de-água-disponível-cad-1",
+    "href": "aula_8/aula_8.html#capacidade-de-água-disponível-cad-1",
     "title": "Física do solo:",
     "section": "Capacidade de água disponível (CAD)",
     "text": "Capacidade de água disponível (CAD)\n\n\\[CAD = \\theta_{CC} - \\theta_{PMP}\\]\n\n\\[CAD = 0,349 - 0,253 = 0,096~cm^3~cm^{-3}~(9,6\\%)\\]\n\n\nEm lâmina, na camada de 50 cm: 174,5 - 126,3 = 48,2 mm.\n\n\nDos 174,5 mm retidos na CC, 126,3 mm não podem ser aproveitados pela planta."
@@ -2021,5 +2035,215 @@
     "title": "Física do solo:",
     "section": "Exercícios",
     "text": "Exercícios\n\n\n\n\n\n\n3 - Um cilindro de 100 cm3 coletado a campo apresentou massa úmida de 168 g e massa seca de 140 g. Determine a densidade do solo, a umidade gravimétrica, a umidade volumétrica e a lâmina de água na camada de 0 a 20 cm.\n\nResposta:\n\\[D_s = \\frac{140}{100} = 1,40~g~cm^{-3}\\]\n\n\n\\[U = \\frac{168-140}{140} = 0,20~g~g^{-1} \\qquad \\theta = 0,20 * 1,40 = 0,28~cm^3~cm^{-3}\\]\n\n\n\\[h = 0,28 * 200 = 56~mm\\]"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#a-água-em-movimento-no-perfil",
+    "href": "aula_9/aula_9.html#a-água-em-movimento-no-perfil",
+    "title": "Física do solo:",
+    "section": "A água em movimento no perfil",
+    "text": "A água em movimento no perfil\n\nNa aula anterior vimos como o solo retém água (\\(\\Psi_t\\), CC, PMP, CAD). Agora o foco é como a água entra, se redistribui e sai do perfil.\n\n\nEntradas\n\nPrecipitação (\\(P\\)) e irrigação (\\(I\\));\nAscensão capilar (\\(AC\\)) a partir do lençol freático ou de camada mais úmida.\n\n\nSaídas\n\nEscoamento superficial (\\(ES\\));\nDrenagem profunda (\\(DP\\));\nEvapotranspiração (\\(ET = E + T\\)).\n\n\n\n\\[\\Delta A = (P + I + AC) - (ES + DP + ET)\\]"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#processos-específicos-de-fluxo",
+    "href": "aula_9/aula_9.html#processos-específicos-de-fluxo",
+    "title": "Física do solo:",
+    "section": "Processos específicos de fluxo",
+    "text": "Processos específicos de fluxo"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#o-que-governa-o-fluxo-de-água-no-solo",
+    "href": "aula_9/aula_9.html#o-que-governa-o-fluxo-de-água-no-solo",
+    "title": "Física do solo:",
+    "section": "O que governa o fluxo de água no solo?",
+    "text": "O que governa o fluxo de água no solo?\n\nTodos os processos seguem a equação de Darcy–Buckingham:\n\\[q = -K(\\theta) \\cdot \\frac{\\Delta \\Psi_t}{\\Delta z}\\]\n\n\\(q\\): densidade de fluxo (lâmina por tempo, ex.: mm h-1 ou cm dia-1);\n\\(\\Delta \\Psi_t / \\Delta z\\): gradiente de potencial total (força motriz — o sinal negativo indica fluxo do maior para o menor \\(\\Psi_t\\));\n\\(K(\\theta)\\): condutividade hidráulica do solo não saturado (facilidade com que o solo transmite água)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#o-que-governa-o-fluxo-de-água-no-solo-1",
+    "href": "aula_9/aula_9.html#o-que-governa-o-fluxo-de-água-no-solo-1",
+    "title": "Física do solo:",
+    "section": "O que governa o fluxo de água no solo?",
+    "text": "O que governa o fluxo de água no solo?\n\n\n\n\n\n\n\n\n\n\nRegime de fluxo\nPoros ativos\nPotenciais dominantes\nCondutividade\n\n\n\n\nSaturado\nTodos (macroporos dominam)\n\\(\\Psi_g + \\Psi_p\\)\nMáxima e constante (\\(K_s\\))\n\n\nNão saturado\nApenas os cheios de água\n\\(\\Psi_g + \\Psi_m\\)\n\\(K(\\theta) \\ll K_s\\), cai com a secagem"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#ktheta-solo-arenoso-vs.-solo-argiloso",
+    "href": "aula_9/aula_9.html#ktheta-solo-arenoso-vs.-solo-argiloso",
+    "title": "Física do solo:",
+    "section": "\\(K(\\theta)\\): solo arenoso vs. solo argiloso",
+    "text": "\\(K(\\theta)\\): solo arenoso vs. solo argiloso"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#conceitos-fundamentais-de-infiltração",
+    "href": "aula_9/aula_9.html#conceitos-fundamentais-de-infiltração",
+    "title": "Física do solo:",
+    "section": "Conceitos fundamentais de infiltração",
+    "text": "Conceitos fundamentais de infiltração\n\nInfiltração é a entrada de água no perfil através da superfície do solo (chuva ou irrigação).\n\nInfiltração acumulada (\\(I\\)): lâmina total que entrou no solo até o tempo \\(t\\) (mm ou cm);\nTaxa ou velocidade de infiltração (\\(i\\) ou \\(VI\\)): volume infiltrado por área e por tempo, \\(i = \\Delta I / \\Delta t\\) (mm h-1);\nVelocidade de infiltração básica (\\(VIB\\)): taxa praticamente constante atingida quando o solo umedece em profundidade (tende à \\(K_s\\) da camada limitante).\n\n\nSe a intensidade da chuva ou irrigação (\\(I_a\\)) supera a capacidade de infiltração (\\(i\\)), o excesso gera empoçamento e escoamento superficial."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#por-que-a-taxa-de-infiltração-cai-no-tempo",
+    "href": "aula_9/aula_9.html#por-que-a-taxa-de-infiltração-cai-no-tempo",
+    "title": "Física do solo:",
+    "section": "Por que a taxa de infiltração cai no tempo?",
+    "text": "Por que a taxa de infiltração cai no tempo?\n\n\nInício (\\(t\\) pequeno): superfície saturada sobre solo seco \\(\\rightarrow\\) \\(\\Psi_m\\) muito negativo logo abaixo \\(\\rightarrow\\) gradiente matricial muito alto somado a \\(\\Psi_g\\) \\(\\rightarrow\\) taxa inicial (\\(i_0\\)) máxima;\nAvanço da frente de molhamento: a zona úmida se aprofunda (\\(\\Delta z\\) cresce) e o gradiente matricial diminui;\nEstabilização: o gradiente matricial torna-se pequeno frente à gravidade (\\(\\Delta \\Psi_t / \\Delta z \\approx 1\\)) e a taxa converge para a VIB;\nAgravantes em campo: selamento superficial pelo impacto das gotas, expansão de argilas e aprisionamento de ar nos poros."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#curva-de-infiltração-taxa-i-arenoso-vs.-argiloso",
+    "href": "aula_9/aula_9.html#curva-de-infiltração-taxa-i-arenoso-vs.-argiloso",
+    "title": "Física do solo:",
+    "section": "Curva de infiltração: taxa (\\(i\\)) — arenoso vs. argiloso",
+    "text": "Curva de infiltração: taxa (\\(i\\)) — arenoso vs. argiloso"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#infiltração-acumulada-i-arenoso-vs.-argiloso",
+    "href": "aula_9/aula_9.html#infiltração-acumulada-i-arenoso-vs.-argiloso",
+    "title": "Física do solo:",
+    "section": "Infiltração acumulada (\\(I\\)): arenoso vs. argiloso",
+    "text": "Infiltração acumulada (\\(I\\)): arenoso vs. argiloso"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#comparando-os-dois-solos-na-prática",
+    "href": "aula_9/aula_9.html#comparando-os-dois-solos-na-prática",
+    "title": "Física do solo:",
+    "section": "Comparando os dois solos na prática",
+    "text": "Comparando os dois solos na prática\n\n\n\n\n\n\n\n\n\nCaracterística\nSolo arenoso\nSolo argiloso\n\n\n\n\nPorosidade dominante\nMacroporos (poros grandes)\nMicroporos (poros pequenos)\n\n\nTaxa inicial e VIB\nAltas (ex.: VIB &gt; 25 mm h-1)\nBaixas (ex.: VIB &lt; 10 mm h-1)\n\n\nRisco de enxurrada\nMenor\nMaior em chuvas intensas\n\n\nManejo de irrigação\nPermite maiores intensidades; atenção à drenagem\nExige menor intensidade de aplicação (\\(I_a \\le VIB\\))\n\n\n\n\nAtenção agronômica: a estrutura pode mudar esse padrão! Um Latossolo argiloso bem agregado sob plantio direto (bioporos + palhada) pode ter VIB muito alta; já um solo compactado ou com crosta superficial tem VIB baixa em qualquer textura."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#outros-fatores-que-alteram-a-infiltração",
+    "href": "aula_9/aula_9.html#outros-fatores-que-alteram-a-infiltração",
+    "title": "Física do solo:",
+    "section": "Outros fatores que alteram a infiltração",
+    "text": "Outros fatores que alteram a infiltração\n\n\n\nCondição do solo\n\nUmidade inicial: solo mais úmido começa com taxa menor, mas tende à mesma VIB;\nCamada compactada: reduz a continuidade dos macroporos e limita a VIB;\nSelamento superficial: gotas de chuva desagregam a superfície descoberta e entopem os poros.\n\n\nManejo e cobertura\n\nPalhada / cobertura vegetal: dissipa a energia da chuva e mantém a superfície porosa;\nRaízes e fauna do solo: criam bioporos verticais contínuos;\nTráfego em solo úmido: reduz drasticamente a infiltração nas linhas de rodado."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#infiltrômetro-de-anéis-concêntricos-duplo-anel",
+    "href": "aula_9/aula_9.html#infiltrômetro-de-anéis-concêntricos-duplo-anel",
+    "title": "Física do solo:",
+    "section": "Infiltrômetro de anéis concêntricos (duplo anel)",
+    "text": "Infiltrômetro de anéis concêntricos (duplo anel)\n\nMétodo padrão de campo para medir a curva de infiltração e determinar a VIB.\n\nPor que dois anéis? Com apenas um anel, a água se espalha lateralmente no solo seco, superestimando a infiltração vertical;\nO anel externo cria uma zona tampão (barreira hidráulica) que umedece a borda;\nAssim, o fluxo de água que sai do anel interno torna-se essencialmente vertical (unidimensional) — é nele que fazemos as leituras;\nDimensões típicas: anel interno Ø 20–30 cm; anel externo Ø 40–60 cm; altura ~30 cm; cravação de 10 a 15 cm no solo."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#esquema-dos-anéis-concêntricos",
+    "href": "aula_9/aula_9.html#esquema-dos-anéis-concêntricos",
+    "title": "Física do solo:",
+    "section": "Esquema dos anéis concêntricos",
+    "text": "Esquema dos anéis concêntricos"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#procedimento-passo-a-passo-em-campo",
+    "href": "aula_9/aula_9.html#procedimento-passo-a-passo-em-campo",
+    "title": "Física do solo:",
+    "section": "Procedimento passo a passo em campo",
+    "text": "Procedimento passo a passo em campo\n\n\nEscolha do ponto: local representativo, plano, removendo apenas folhas soltas sem revolver a superfície;\nCravação: cravar o anel interno e o externo concentricamente (~10–15 cm) com prancha de madeira e marreta, evitando fissuras na borda;\nProteção da superfície: cobrir o interior com plástico fino antes de despejar a água (evita desagregação);\nInício: encher ambos os anéis até uma lâmina fixa (~5 cm), retirar o plástico e acionar o cronômetro;\nLeituras: registrar o rebaixamento (\\(\\Delta h\\), com régua/flutuador) ou o volume reposto (\\(V\\)) no anel interno, mantendo o nível do anel externo sempre equivalente;\nIntervalos: curtos no início (1, 2, 5, 10 min) e maiores depois (15, 20, 30 min), até 3 leituras consecutivas semelhantes (VIB)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#cálculo-da-infiltração-equações-e-variáveis",
+    "href": "aula_9/aula_9.html#cálculo-da-infiltração-equações-e-variáveis",
+    "title": "Física do solo:",
+    "section": "Cálculo da infiltração: equações e variáveis",
+    "text": "Cálculo da infiltração: equações e variáveis\n\n\nA infiltração pode ser avaliada por meio de três parâmetros:\n1. Lâmina infiltrada (\\(\\Delta h\\)): quantidade de água que infiltrou durante determinado intervalo de tempo.\n\\[\n\\Delta h = \\frac{V}{A_{int}}\n\\]\n\n\\(V\\): volume de água infiltrado no intervalo (cm³);\n\\(A_{int}\\): área interna do infiltrômetro (cm²);\n\\(\\Delta h\\): lâmina infiltrada (cm ou mm).\n\n2. Velocidade de infiltração (\\(i\\)): quantidade de água que infiltra por unidade de tempo.\n\\[\ni = \\frac{\\Delta h}{\\Delta t}\n\\]\n\n\\(\\Delta h\\): lâmina infiltrada no intervalo (mm);\n\\(\\Delta t\\): duração do intervalo (h);\n\\(i\\): velocidade de infiltração (mm h\\(^{-1}\\))."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#cálculo-da-infiltração-equações-e-variáveis-1",
+    "href": "aula_9/aula_9.html#cálculo-da-infiltração-equações-e-variáveis-1",
+    "title": "Física do solo:",
+    "section": "Cálculo da infiltração: equações e variáveis",
+    "text": "Cálculo da infiltração: equações e variáveis\n\n3. Infiltração acumulada (\\(I\\)): quantidade total de água que infiltrou desde o início do ensaio.\n\\[\nI = \\sum \\Delta h\n\\]\n\n\\(\\Delta h\\): lâmina infiltrada em cada intervalo (mm);\n\\(I\\): infiltração acumulada (mm).\n\n\nAtenção: para calcular a velocidade de infiltração em mm h\\(^{-1}\\), o intervalo de tempo deve estar em horas. A VIB corresponde à velocidade de infiltração quando esta se estabiliza."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#cálculo-da-infiltração-e-da-vib-passo-a-passo",
+    "href": "aula_9/aula_9.html#cálculo-da-infiltração-e-da-vib-passo-a-passo",
+    "title": "Física do solo:",
+    "section": "Cálculo da infiltração e da VIB: passo a passo",
+    "text": "Cálculo da infiltração e da VIB: passo a passo\n\n\n1. Lâmina infiltrada (\\(\\Delta h\\)):\n\\[\n\\Delta h = \\frac{V}{A_{int}} = \\frac{400}{200} = 2\\ cm = 20\\ mm\n\\]\n2. Velocidade de infiltração (\\(i\\)):\n\\[\ni = \\frac{\\Delta h}{\\Delta t}\n= \\frac{20}{30/60}\n= 40\\ mm\\ h^{-1}\n\\]"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#cálculo-da-infiltração-e-da-vib-passo-a-passo-1",
+    "href": "aula_9/aula_9.html#cálculo-da-infiltração-e-da-vib-passo-a-passo-1",
+    "title": "Física do solo:",
+    "section": "Cálculo da infiltração e da VIB: passo a passo",
+    "text": "Cálculo da infiltração e da VIB: passo a passo\n\n3. Infiltração acumulada (\\(I\\)):\n\\[\nI = \\sum \\Delta h\n\\]"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#cálculo-da-infiltração-e-da-vib-exemplo",
+    "href": "aula_9/aula_9.html#cálculo-da-infiltração-e-da-vib-exemplo",
+    "title": "Física do solo:",
+    "section": "Cálculo da infiltração e da VIB: exemplo",
+    "text": "Cálculo da infiltração e da VIB: exemplo\n\n\\[\\Delta h = \\frac{V}{A_{int}} \\qquad i = \\frac{\\Delta h}{\\Delta t} \\qquad I = \\sum \\Delta h\\]\n\n\n\n\n\n\n\n\n\n\nIntervalo (min)\n\\(\\Delta t\\) (min)\n\\(\\Delta h\\) (mm)\n\\(I\\) acumulada (mm)\nTaxa \\(i\\) (mm h-1)\n\n\n\n\n0 – 5\n5\n8,0\n8,0\n96\n\n\n5 – 15\n10\n8,5\n16,5\n51\n\n\n15 – 30\n15\n7,5\n24,0\n30\n\n\n30 – 60\n30\n10,0\n34,0\n20\n\n\n60 – 90\n30\n9,0\n43,0\n18\n\n\n90 – 120\n30\n9,0\n52,0\n18\n\n\n\n\nEstabilização em VIB = 18 mm h-1. Cuidados de campo: evitar vazamento sob a borda, fendas de contração e fazer repetições (a infiltração tem alta variabilidade espacial)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#redistribuição-e-drenagem-interna",
+    "href": "aula_9/aula_9.html#redistribuição-e-drenagem-interna",
+    "title": "Física do solo:",
+    "section": "Redistribuição e drenagem interna",
+    "text": "Redistribuição e drenagem interna\n\nQuando a chuva ou irrigação cessa, a água infiltrada continua se movendo no perfil.\n\nRedistribuição: a camada superior úmida cede água às camadas inferiores mais secas (impulsionada por \\(\\Psi_g\\) e \\(\\Psi_m\\));\nDrenagem interna / profunda: o excesso de água nos macroporos (acima da CC) desce predominantemente sob ação da gravidade (\\(\\Psi_g\\)), podendo deixar a zona radicular e recarregar o lençol freático;\nÀ medida que a camada superior perde água, \\(K(\\theta)\\) cai drasticamente e a taxa de drenagem desacelera;\nQuando a drenagem torna-se desprezível, o solo atinge a Capacidade de Campo (CC)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#perfil-de-umidade-durante-a-drenagem",
+    "href": "aula_9/aula_9.html#perfil-de-umidade-durante-a-drenagem",
+    "title": "Física do solo:",
+    "section": "Perfil de umidade durante a drenagem",
+    "text": "Perfil de umidade durante a drenagem"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#textura-e-camadas-contrastantes-na-drenagem",
+    "href": "aula_9/aula_9.html#textura-e-camadas-contrastantes-na-drenagem",
+    "title": "Física do solo:",
+    "section": "Textura e camadas contrastantes na drenagem",
+    "text": "Textura e camadas contrastantes na drenagem\n\n\n\nTextura do perfil\n\nSolo arenoso: drena rapidamente (horas a ~1 dia); maior risco de lixiviação de nutrientes (\\(NO_3^-\\));\nSolo argiloso: drena lentamente (2 a 4+ dias); se a drenagem for impedida, ocorre falta de \\(O_2\\) para as raízes.\n\n\nDescontinuidades no perfil\n\nCamada compactada: poucos macroporos \\(\\rightarrow\\) \\(K_s\\) baixíssima \\(\\rightarrow\\) água acumula acima da camada e tende a escoar lateralmente;\nArgila sobre areia: a água fica retida na argila e só passa à areia quando a interface quase satura (barreira capilar)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#drenagem-agrícola-por-que-drenar-o-excesso",
+    "href": "aula_9/aula_9.html#drenagem-agrícola-por-que-drenar-o-excesso",
+    "title": "Física do solo:",
+    "section": "Drenagem agrícola: por que drenar o excesso?",
+    "text": "Drenagem agrícola: por que drenar o excesso?\n\nQuando a drenagem natural não dá conta (várzeas, lençol freático raso, subsolo adensado):\n\nAeração radicular: excesso de água expulsa o ar dos macroporos \\(\\rightarrow\\) hipóxia/anóxia, menor absorção de água e nutrientes e maior incidência de doenças de raiz;\nMecanização: solo encharcado atrasa o plantio e a colheita; trafegar acima da friabilidade causa compactação severa;\nControle de sais: em áreas irrigadas sujeitas à salinização, a drenagem permite lixiviar o excesso de sais da zona radicular;\nPráticas: drenagem superficial (sistematização, drenos abertos, camalhões) e subsuperficial (drenos enterrados para rebaixar o lençol freático)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#evaporação-transpiração-e-evapotranspiração",
+    "href": "aula_9/aula_9.html#evaporação-transpiração-e-evapotranspiração",
+    "title": "Física do solo:",
+    "section": "Evaporação, transpiração e evapotranspiração",
+    "text": "Evaporação, transpiração e evapotranspiração\n\nEvapotranspiração (\\(ET\\)) é a perda simultânea de água do sistema solo–planta para a atmosfera por dois processos:\n\n\nEvaporação (\\(E\\))\n\nMudança de líquido para vapor diretamente da superfície do solo (e da água interceptada na folhagem);\nPerda não produtiva de água para a lavoura.\n\n\nTranspiração (\\(T\\))\n\nÁgua absorvida pelas raízes, conduzida pelo xilema e liberada pelos estômatos;\nProcesso produtivo, acoplado à entrada de \\(CO_2\\) (fotossíntese) e ao resfriamento foliar.\n\n\n\n\\[ET = E + T \\qquad (\\text{expressa em mm dia}^{-1}; \\quad 1\\text{ mm} = 1\\text{ L m}^{-2} = 10\\text{ m}^3\\text{ ha}^{-1})\\]"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#evaporação-do-solo-nu-dois-estágios",
+    "href": "aula_9/aula_9.html#evaporação-do-solo-nu-dois-estágios",
+    "title": "Física do solo:",
+    "section": "Evaporação do solo nu: dois estágios",
+    "text": "Evaporação do solo nu: dois estágios\n\n\nEstágio 1 (controlado pela atmosfera): enquanto a superfície do solo está úmida, a água sobe facilmente por capilaridade e a taxa de evaporação é alta e constante, limitada apenas pela energia disponível (radiação, temperatura, vento, DPV);\nEstágio 2 (controlado pelo solo): ao secar a camada superficial, \\(K(\\theta)\\) despenca e o solo não consegue repor água na mesma velocidade \\(\\rightarrow\\) a taxa de evaporação cai drasticamente.\n\n\nPapel da palhada (plantio direto): reduz a radiação solar e o vento diretamente sobre o solo, diminuindo a evaporação (\\(E\\)) e preservando água no perfil para a transpiração (\\(T\\)) da cultura."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#partição-de-e-e-t-ao-longo-do-ciclo-da-cultura",
+    "href": "aula_9/aula_9.html#partição-de-e-e-t-ao-longo-do-ciclo-da-cultura",
+    "title": "Física do solo:",
+    "section": "Partição de \\(E\\) e \\(T\\) ao longo do ciclo da cultura",
+    "text": "Partição de \\(E\\) e \\(T\\) ao longo do ciclo da cultura"
+  },
+  {
+    "objectID": "aula_9/aula_9.html#fatores-que-controlam-a-et-et_0-k_c-e-et_c",
+    "href": "aula_9/aula_9.html#fatores-que-controlam-a-et-et_0-k_c-e-et_c",
+    "title": "Física do solo:",
+    "section": "Fatores que controlam a ET: \\(ET_0\\), \\(K_c\\) e \\(ET_c\\)",
+    "text": "Fatores que controlam a ET: \\(ET_0\\), \\(K_c\\) e \\(ET_c\\)\n\n\n\nFatores determinantes\n\nClima: radiação solar, temperatura, umidade relativa e vento;\nPlanta: espécie, fase do ciclo, área foliar e profundidade de raízes;\nSolo e manejo: umidade disponível (\\(\\theta\\)) e cobertura da superfície.\n\n\nConceitos práticos (FAO-56)\n\n\\(ET_0\\) (referência): demanda atmosférica sobre cultura padrão (grama, bem suprida de água — ex.: Penman–Monteith);\n\\(ET_c\\) (da cultura): demanda sem restrição hídrica: \\[ET_c = ET_0 \\cdot K_c\\]\n\\(ET_r\\) (real): quando falta água no solo (\\(\\theta &lt; \\theta_{crítico}\\)), os estômatos fecham e \\(ET_r &lt; ET_c\\)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#fechando-o-ciclo-fluxos-e-balanço-hídrico",
+    "href": "aula_9/aula_9.html#fechando-o-ciclo-fluxos-e-balanço-hídrico",
+    "title": "Física do solo:",
+    "section": "Fechando o ciclo: fluxos e balanço hídrico",
+    "text": "Fechando o ciclo: fluxos e balanço hídrico\n\n\\[\\Delta A = P + I - ES - DP - ET\\]\n\nBoa infiltração (alta VIB) garante que a chuva/irrigação entre no solo, reduzindo o escoamento superficial (\\(ES\\));\nDrenagem (\\(DP\\)) elimina o excesso de água acima da CC, mantendo aeração sem encharcamento;\nA água retida na CAD é consumida diariamente pela evapotranspiração (\\(ET\\));\nAutonomia hídrica (turno de rega): se \\(AFD = 25\\text{ mm}\\) e \\(ET_c = 5\\text{ mm dia}^{-1}\\), o solo sustenta a cultura por 5 dias sem estresse."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#exercício-1",
+    "href": "aula_9/aula_9.html#exercício-1",
+    "title": "Física do solo:",
+    "section": "Exercício 1",
+    "text": "Exercício 1\n\n\n\n\n\n\nUm ensaio de infiltração resultou em \\(VIB = 36\\text{ mm h}^{-1}\\) em um solo arenoso e \\(VIB = 10\\text{ mm h}^{-1}\\) em um solo argiloso. Um sistema de aspersão aplica água com intensidade de \\(18\\text{ mm h}^{-1}\\). Em qual dos solos ocorrerá escoamento superficial após a estabilização da infiltração? Qual será a taxa de escoamento?\n\nResposta:\n\nSolo arenoso: \\(18 \\le 36\\text{ mm h}^{-1}\\) \\(\\rightarrow\\) toda a água infiltra (sem escoamento).\nSolo argiloso: \\(18 &gt; 10\\text{ mm h}^{-1}\\) \\(\\rightarrow\\) há escoamento superficial de \\(18 - 10 = \\mathbf{8~mm~h^{-1}}\\)."
+  },
+  {
+    "objectID": "aula_9/aula_9.html#exercício-2",
+    "href": "aula_9/aula_9.html#exercício-2",
+    "title": "Física do solo:",
+    "section": "Exercício 2",
+    "text": "Exercício 2\n\n\n\n\n\n\nEm um teste com anéis concêntricos, o anel interno tem diâmetro de 30 cm (\\(A \\approx 707\\text{ cm}^2\\)). No intervalo de 60 a 90 min, foram repostos 1,06 L (\\(1060\\text{ cm}^3\\)) de água no anel interno para manter a lâmina constante. Calcule a lâmina infiltrada (\\(\\Delta h\\), em mm) e a taxa de infiltração (\\(i\\), em mm h-1) nesse intervalo.\n\nResposta:\n\\[\\Delta h = \\frac{V}{A} = \\frac{1060\\text{ cm}^3}{707\\text{ cm}^2} = 1,50\\text{ cm} = \\mathbf{15~mm}\\]\n\n\n\\[i = \\frac{\\Delta h}{\\Delta t} = \\frac{15\\text{ mm}}{0,5\\text{ h}} = \\mathbf{30~mm~h^{-1}}\\]"
   }
 ]
