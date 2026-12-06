@@ -62,6 +62,11 @@ format:
         <div class="card-title">Retenção de água e potenciais da água no solo</div>
         <div class="card-desc"></div>
       </a>
+      <a class="card" onclick="carregarAula('aula_9/aula_9.html', this)" href="#">
+        <div class="card-num">Aula 9</div>
+        <div class="card-title">Fluxos de água no solo — infiltração, drenagem e evapotranspiração</div>
+        <div class="card-desc"></div>
+      </a>
       
 
       <a class="card em-breve" href="#">
